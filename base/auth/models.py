@@ -23,7 +23,9 @@ class Citizen(models.Model):
     status = models.CharField(max_length=20, choices=KYCstatus.choices, default=KYCstatus.PENDING)
 
     def __str__(self):
-        return self.last_name + ' ' + self.first_name
+        if self.first_name and self.last_name:
+            return f"{self.last_name} {self.first_name}"
+        return self.name or self.email or f"Citizen {self.id}"
 
 
 
