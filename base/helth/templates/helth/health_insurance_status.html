@@ -1,135 +1,119 @@
 {% extends "base/base.html" %}
 
-{% block title %}Health Insurance Status{% endblock %}
+{% block title %}الضمان الاجتماعي - DziD{% endblock %}
 
 {% block content %}
-<div class="container mt-5">
-    <h1 class="mb-4">تتبع التأمين الصحي | Health Insurance Status</h1>
+<div class="max-w-6xl mx-auto px-4">
+    <!-- Breadcrumbs/Back -->
+    <div class="mb-6">
+        <a href="{% url 'dashboard' %}" class="inline-flex items-center gap-2 text-dzidGreen hover:underline font-bold text-sm">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+            </svg>
+            العودة للوحة التحكم
+        </a>
+    </div>
 
-    <!-- Summary Cards -->
-    <div class="row mb-4">
-        <div class="col-md-3">
-            <div class="card bg-primary text-white">
-                <div class="card-body">
-                    <h5 class="card-title">Active Policies | السياسات النشطة</h5>
-                    <h3>{{ summary.active_policies }}</h3>
-                </div>
-            </div>
+    <!-- Page Header -->
+    <div class="mb-10">
+        <h1 class="text-3xl font-black text-dzidDark">الضمان الاجتماعي والتغطية الصحية</h1>
+        <p class="text-gray-500 mt-2">إدارة وتتبع انتسابك لمنظومة الضمان الاجتماعي (CNAS / CASNOS)</p>
+    </div>
+
+    <!-- Summary Cards Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+        <!-- Active -->
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 flex flex-col items-center text-center transition-transform hover:-translate-y-1">
+            <div class="w-12 h-12 bg-green-100 text-green-600 rounded-full flex items-center justify-center text-2xl mb-4">✓</div>
+            <p class="text-sm font-bold text-gray-500 mb-1">السياسات النشطة</p>
+            <p class="text-3xl font-black text-dzidGreen">{{ summary.active_policies }}</p>
         </div>
-        <div class="col-md-3">
-            <div class="card bg-warning text-white">
-                <div class="card-body">
-                    <h5 class="card-title">Pending | معلق</h5>
-                    <h3>{{ summary.pending_policies }}</h3>
-                </div>
-            </div>
+        <!-- Pending -->
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 flex flex-col items-center text-center transition-transform hover:-translate-y-1">
+            <div class="w-12 h-12 bg-yellow-100 text-yellow-600 rounded-full flex items-center justify-center text-2xl mb-4">⌛</div>
+            <p class="text-sm font-bold text-gray-500 mb-1">وثائق قيد المراجعة</p>
+            <p class="text-3xl font-black text-dzidDark">{{ summary.pending_policies }}</p>
         </div>
-        <div class="col-md-3">
-            <div class="card bg-danger text-white">
-                <div class="card-body">
-                    <h5 class="card-title">Expired | منتهي الصلاحية</h5>
-                    <h3>{{ summary.expired_policies }}</h3>
-                </div>
-            </div>
+        <!-- Expired -->
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 flex flex-col items-center text-center transition-transform hover:-translate-y-1">
+            <div class="w-12 h-12 bg-red-100 text-red-600 rounded-full flex items-center justify-center text-2xl mb-4">✕</div>
+            <p class="text-sm font-bold text-gray-500 mb-1">وثائق منتهية</p>
+            <p class="text-3xl font-black text-dzidDark">{{ summary.expired_policies }}</p>
         </div>
-        <div class="col-md-3">
-            <div class="card {% if summary.is_covered %}bg-success{% else %}bg-secondary{% endif %} text-white">
-                <div class="card-body">
-                    <h5 class="card-title">Coverage Status | حالة التغطية</h5>
-                    <p class="card-text">{% if summary.is_covered %}Covered | مغطى{% else %}Not Covered | غير مغطى{% endif %}</p>
-                </div>
-            </div>
+        <!-- Status -->
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 flex flex-col items-center text-center transition-transform hover:-translate-y-1">
+            <div class="w-12 h-12 {% if summary.is_covered %}bg-dzidGreen text-white{% else %}bg-gray-100 text-gray-400{% endif %} rounded-full flex items-center justify-center text-2xl mb-4">🛡️</div>
+            <p class="text-sm font-bold text-gray-500 mb-1">حالة التغطية</p>
+            <p class="text-lg font-black {% if summary.is_covered %}text-dzidGreen{% else %}text-gray-400{% endif %}">
+                {% if summary.is_covered %}مغطى حالياً{% else %}غير مغطى{% endif %}
+            </p>
         </div>
     </div>
 
-    <!-- Total Premium -->
-    <div class="alert alert-info">
-        <h5>Total Premium Amount | إجمالي قسط التأمين</h5>
-        <h3>{{ summary.total_premium_amount }} د.ج</h3>
+    <!-- Expiring Warning if any -->
+    {% if expiring_soon %}
+    <div class="bg-orange-50 border border-orange-200 rounded-2xl p-6 mb-12 flex items-start gap-4">
+        <div class="text-orange-600 text-2xl">⚠️</div>
+        <div>
+            <h3 class="font-bold text-orange-900 text-lg">تنبيه انتهاء الصلاحية</h3>
+            <p class="text-orange-800 text-sm mt-1">لديك وثائق تأمين ستنتهي خلال الـ 30 يوماً القادمة. يرجى تجديد انتسابك لتجنب انقطاع التغطية.</p>
+        </div>
     </div>
+    {% endif %}
 
-    <!-- Active Policies Section -->
-    <div class="row">
-        <div class="col-md-12">
-            <h3 class="mb-3">Active Policies | السياسات النشطة</h3>
+    <!-- Detailed List Section -->
+    <div class="bg-white rounded-3xl shadow-xl border border-gray-100 overflow-hidden mb-12">
+        <div class="p-8 border-b border-gray-100 flex flex-col sm:flex-row justify-between items-center gap-4 text-center sm:text-right">
+            <div>
+                <h3 class="text-xl font-black text-dzidDark">سياسات التأمين النشطة</h3>
+                <p class="text-sm text-gray-500">تفاصيل الوثائق المعتمدة حالياً</p>
+            </div>
+            <div class="flex gap-2">
+                <a href="{% url 'all_health_insurance' %}" class="px-5 py-2.5 bg-gray-100 text-gray-700 rounded-xl text-sm font-bold hover:bg-gray-200 transition-colors">عرض السجل الكامل</a>
+            </div>
+        </div>
+
+        <div class="overflow-x-auto">
             {% if active_policies %}
-                <div class="table-responsive">
-                    <table class="table table-striped table-hover">
-                        <thead class="table-dark">
-                            <tr>
-                                <th>Policy Number | رقم الوثيقة</th>
-                                <th>Provider | المزود</th>
-                                <th>Coverage Type | نوع التغطية</th>
-                                <th>Enrollment Date | تاريخ الالتحاق</th>
-                                <th>Expiry Date | تاريخ انتهاء الصلاحية</th>
-                                <th>Premium | القسط</th>
-                                <th>Status | الحالة</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {% for policy in active_policies %}
-                            <tr>
-                                <td><strong>{{ policy.policy_number }}</strong></td>
-                                <td>{{ policy.provider.name }}</td>
-                                <td>{{ policy.get_coverage_type_display }}</td>
-                                <td>{{ policy.enrollment_date }}</td>
-                                <td>{{ policy.expiry_date }}</td>
-                                <td>{{ policy.premium_amount }} د.ج</td>
-                                <td>
-                                    <span class="badge bg-success">{{ policy.get_status_display }}</span>
-                                </td>
-                            </tr>
-                            {% endfor %}
-                        </tbody>
-                    </table>
-                </div>
+            <table class="w-full text-right">
+                <thead>
+                    <tr class="bg-gray-50 text-gray-400 text-xs font-black uppercase tracking-widest">
+                        <th class="px-8 py-4">المزود</th>
+                        <th class="px-8 py-4">رقم الوثيقة</th>
+                        <th class="px-8 py-4">نوع التغطية</th>
+                        <th class="px-8 py-4">تاريخ الانتهاء</th>
+                        <th class="px-8 py-4">الحالة</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-50">
+                    {% for policy in active_policies %}
+                    <tr class="hover:bg-dzidSoft/50 transition-colors group">
+                        <td class="px-8 py-5">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 bg-dzidGreen/10 rounded-lg flex items-center justify-center font-black text-dzidGreen text-xs">
+                                    {{ policy.provider.name|slice:":4" }}
+                                </div>
+                                <span class="font-bold text-dzidDark">{{ policy.provider.name_arabic }}</span>
+                            </div>
+                        </td>
+                        <td class="px-8 py-5 font-mono font-bold text-sm">{{ policy.policy_number }}</td>
+                        <td class="px-8 py-5 text-gray-600 text-sm">{{ policy.get_coverage_type_display }}</td>
+                        <td class="px-8 py-5">
+                            <span class="text-sm font-bold text-dzidDark">{{ policy.expiry_date|date:"d M Y" }}</span>
+                        </td>
+                        <td class="px-8 py-5">
+                            <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-[0.65rem] font-black uppercase">سارية</span>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
             {% else %}
-                <div class="alert alert-info">No active health insurance policies. | لا توجد سياسات تأمين صحي نشطة.</div>
+            <div class="p-20 text-center">
+                <p class="text-4xl mb-4">📄</p>
+                <h4 class="text-lg font-bold text-gray-400">لا توجد سياسات نشطة حالياً</h4>
+            </div>
             {% endif %}
-        </div>
-    </div>
-
-    <!-- Expiring Soon Section -->
-    <div class="row mt-4">
-        <div class="col-md-12">
-            <h3 class="mb-3">Expiring Soon (30 days) | ينتهي قريباً (30 يوم)</h3>
-            {% if expiring_soon %}
-                <div class="alert alert-warning">
-                    <strong>Attention!</strong> The following policies will expire within 30 days.
-                </div>
-                <div class="table-responsive">
-                    <table class="table table-striped table-hover">
-                        <thead class="table-dark">
-                            <tr>
-                                <th>Policy Number | رقم الوثيقة</th>
-                                <th>Provider | المزود</th>
-                                <th>Expiry Date | تاريخ انتهاء الصلاحية</th>
-                                <th>Premium | القسط</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {% for policy in expiring_soon %}
-                            <tr class="table-warning">
-                                <td><strong>{{ policy.policy_number }}</strong></td>
-                                <td>{{ policy.provider.name }}</td>
-                                <td>{{ policy.expiry_date }}</td>
-                                <td>{{ policy.premium_amount }} د.ج</td>
-                            </tr>
-                            {% endfor %}
-                        </tbody>
-                    </table>
-                </div>
-            {% else %}
-                <div class="alert alert-success">No policies expiring soon. | لا توجد سياسات تنتهي قريباً.</div>
-            {% endif %}
-        </div>
-    </div>
-
-    <!-- Navigation Links -->
-    <div class="row mt-4">
-        <div class="col-md-12">
-            <a href="{% url 'active_health_insurance' %}" class="btn btn-primary me-2">View Active Policies | عرض السياسات النشطة</a>
-            <a href="{% url 'all_health_insurance' %}" class="btn btn-info">View All Policies | عرض جميع السياسات</a>
         </div>
     </div>
 </div>

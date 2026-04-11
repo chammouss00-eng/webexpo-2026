@@ -1,70 +1,123 @@
-﻿{% extends 'base/base.html' %}
+{% extends 'base/base.html' %}
 
-{% block title %}الرسوم النقلية - DziD{% endblock %}
+{% block title %}الرسوم النقلية والغرامات - DziD{% endblock %}
 
 {% block content %}
-    <div class="card">
-        <div class="mb-6">
-            <h1 class="text-3xl font-bold text-dzidDark">الرسوم النقلية</h1>
-            <p class="text-gray-600 mt-2">راجع جميع الرسوم المتعلقة بمركباتك وحالتها الحالية.</p>
-        </div>
-
-        <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between mb-8">
-            <div class="text-sm text-gray-600">يمكنك مراجعة الدفعات والمركبات المسجلة من هنا.</div>
-            <a href="{% url 'transport:my_vehicles' %}" class="btn btn-secondary w-full sm:w-auto">عرض مركباتي</a>
-        </div>
-
-        {% if dues %}
-            <div class="grid-container">
-                {% for due in dues %}
-                    <div class="card">
-                        <div class="mb-4">
-                            <div class="text-sm text-gray-500">{{ due.description }}</div>
-                            <h2 class="card-title mt-2">{{ due.amount }} دج</h2>
-                        </div>
-
-                        {% if due.vehicle %}
-                            <p class="card-description">المركبة: {{ due.vehicle.registration_number }} - {{ due.vehicle.make }} {{ due.vehicle.model }}</p>
-                        {% endif %}
-
-                        <div class="grid grid-cols-1 gap-3 text-sm">
-                            <div>
-                                <span class="block text-gray-500">تاريخ الاستحقاق</span>
-                                <span class="font-semibold">{{ due.due_date|date:"d/m/Y" }}</span>
-                            </div>
-                            <div>
-                                <span class="block text-gray-500">تاريخ الدفع</span>
-                                <span class="font-semibold">
-                                    {% if due.paid_date %}
-                                        {{ due.paid_date|date:"d/m/Y" }}
-                                    {% else %}
-                                        <span class="text-red-600">غير مدفوع</span>
-                                    {% endif %}
-                                </span>
-                            </div>
-                            <div>
-                                <span class="block text-gray-500">الحالة</span>
-                                <span class="inline-flex items-center rounded-full px-3 py-1 text-sm font-semibold
-                                    {% if due.status == 'paid' %}bg-green-100 text-green-700
-                                    {% elif due.status == 'pending' %}bg-yellow-100 text-yellow-700
-                                    {% elif due.status == 'overdue' %}bg-red-100 text-red-700
-                                    {% else %}bg-gray-100 text-gray-700{% endif %}">
-                                    {% if due.status == 'paid' %}مدفوع
-                                    {% elif due.status == 'pending' %}معلق
-                                    {% elif due.status == 'overdue' %}متأخر
-                                    {% else %}{{ due.get_status_display }}{% endif %}
-                                </span>
-                            </div>
-                        </div>
-                    </div>
-                {% endfor %}
-            </div>
-        {% else %}
-            <div class="text-center py-16">
-                <div class="text-5xl mb-4"></div>
-                <h3 class="text-2xl font-bold text-gray-700 mb-2">لا توجد رسوم نقلية</h3>
-                <p class="text-gray-500">لا توجد أي رسوم حاليا على حسابك. راجع المركبات أو عد لاحقا.</p>
-            </div>
-        {% endif %}
+<div class="max-w-6xl mx-auto px-4">
+    <!-- Breadcrumbs -->
+    <div class="mb-6">
+        <a href="{% url 'transport:my_vehicles' %}" class="inline-flex items-center gap-2 text-dzidGreen hover:underline font-bold text-sm">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+            </svg>
+            العودة لمركباتي
+        </a>
     </div>
+
+    <!-- Page Header -->
+    <div class="mb-10 text-right">
+        <h1 class="text-3xl font-black text-dzidDark">الرسوم النقلية والغرامات</h1>
+        <p class="text-gray-500 mt-2">راجع جميع الرسوم، الضرائب، والمخالفات المتعلقة بمركباتك المسجلة</p>
+    </div>
+
+    <!-- Stats Summary Row -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+        <div class="bg-white rounded-3xl shadow-sm border border-gray-100 p-6 flex items-center gap-5">
+            <div class="w-14 h-14 bg-red-50 text-red-500 rounded-2xl flex items-center justify-center text-3xl">💸</div>
+            <div>
+                <span class="text-xs font-black text-gray-400 uppercase tracking-widest block mb-1">إجمالي المستحقات</span>
+                <span class="text-2xl font-black text-red-600">{{ dues.count }}</span>
+            </div>
+        </div>
+        <div class="bg-white rounded-3xl shadow-sm border border-gray-100 p-6 flex items-center gap-5">
+            <div class="w-14 h-14 bg-dzidGreen/5 text-dzidGreen rounded-2xl flex items-center justify-center text-3xl">🚗</div>
+            <div>
+                <span class="text-xs font-black text-gray-400 uppercase tracking-widest block mb-1">مرتبطة بمركبة</span>
+                <span class="text-2xl font-black text-dzidDark">{{ dues.count }}</span>
+            </div>
+        </div>
+        <div class="bg-white rounded-3xl shadow-sm border border-gray-100 p-6 flex items-center gap-5">
+            <div class="w-14 h-14 bg-blue-50 text-blue-500 rounded-2xl flex items-center justify-center text-3xl">🏛️</div>
+            <div>
+                <span class="text-xs font-black text-gray-400 uppercase tracking-widest block mb-1">رسوم رسمية</span>
+                <span class="text-2xl font-black text-dzidDark">نشطة</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cards Layout -->
+    {% if dues %}
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16 px-1">
+            {% for due in dues %}
+            <div class="bg-white rounded-[2.5rem] shadow-sm border border-gray-100 p-8 flex flex-col justify-between hover:shadow-xl transition-all duration-300 relative overflow-hidden group">
+                <!-- Status Badge (Absolute) -->
+                <div class="absolute top-8 left-8">
+                    <span class="inline-flex items-center rounded-full px-4 py-1.5 text-[0.65rem] font-black uppercase border shadow-sm
+                        {% if due.status == 'paid' %}bg-green-50 text-green-700 border-green-100
+                        {% elif due.status == 'pending' %}bg-yellow-50 text-yellow-600 border-yellow-101
+                        {% elif due.status == 'overdue' %}bg-red-50 text-red-600 border-red-101
+                        {% else %}bg-gray-100 text-gray-700{% endif %}">
+                        {% if due.status == 'paid' %}✓ مدفوع
+                        {% elif due.status == 'pending' %}⌛ معلق
+                        {% elif due.status == 'overdue' %}⚠️ متأخر
+                        {% else %}{{ due.get_status_display }}{% endif %}
+                    </span>
+                </div>
+
+                <div class="mb-8 pt-4">
+                    <span class="text-[0.65rem] font-black text-dzidGreen uppercase tracking-[0.2em] mb-3 block">وصف الرسم</span>
+                    <h2 class="text-xl font-black text-dzidDark leading-tight mb-2">{{ due.description }}</h2>
+                    <div class="flex items-center gap-2 text-gray-400">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        <span class="text-xs font-bold">{{ due.due_date|date:"d M Y" }}</span>
+                    </div>
+                </div>
+
+                {% if due.vehicle %}
+                <div class="bg-gray-50 rounded-2xl p-5 mb-8 flex items-center justify-between">
+                    <div>
+                        <span class="text-[0.6rem] text-gray-400 font-bold uppercase block mb-1">المركبة المعنية</span>
+                        <p class="text-sm font-black text-dzidDark">{{ due.vehicle.make }} {{ due.vehicle.model }}</p>
+                    </div>
+                    <div class="text-left">
+                        <span class="text-[0.6rem] text-gray-400 font-bold uppercase block mb-1">رقم اللوحة</span>
+                        <p class="text-sm font-mono font-bold text-dzidGreen">{{ due.vehicle.registration_number }}</p>
+                    </div>
+                </div>
+                {% endif %}
+
+                <div class="flex items-center justify-between pt-6 border-t border-gray-50 mt-auto">
+                    <div>
+                        <span class="text-[0.65rem] font-black text-gray-400 uppercase tracking-widest block mb-1">المبلغ المطلوب</span>
+                        <p class="text-2xl font-black text-dzidDark">{{ due.amount }} <span class="text-sm">د.ج</span></p>
+                    </div>
+                    {% if due.status != 'paid' %}
+                        <button class="px-6 py-3 bg-dzidDark text-white rounded-2xl text-xs font-black shadow-lg hover:bg-dzidGreen transition-colors flex items-center gap-2">
+                            <span>دفع الآن</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+                            </svg>
+                        </button>
+                    {% else %}
+                        <button class="px-6 py-3 bg-gray-100 text-gray-400 rounded-2xl text-xs font-black flex items-center gap-2 cursor-default">
+                            <span>تم الدفع</span>
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                            </svg>
+                        </button>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="bg-white rounded-[3rem] border-2 border-dashed border-gray-100 p-24 text-center">
+            <div class="text-7xl mb-6 grayscale opacity-30">📜</div>
+            <h3 class="text-2xl font-black text-gray-300">لا توجد رسوم مسجلة</h3>
+            <p class="text-gray-200 mt-2 font-bold uppercase tracking-widest text-xs">Tout est à jour</p>
+        </div>
+    {% endif %}
+</div>
 {% endblock %}
