@@ -42,6 +42,7 @@ INSTALLED_APPS = [
     'transport',
     'finance',
     'helth',
+    'housing',
 ]
 
 MIDDLEWARE = [
