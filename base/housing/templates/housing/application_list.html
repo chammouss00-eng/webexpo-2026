@@ -40,7 +40,7 @@
 <!-- Responsive Grid Cards -->
 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
     {% for app in page_obj %}
-    <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-5 border-r-4 hover:shadow-md transition-shadow
+    <div id="receipt-{{ app.id }}" class="bg-white rounded-xl shadow-sm border border-gray-100 p-5 border-r-4 hover:shadow-md transition-shadow relative group
             {% if app.status == 'Approved' %} border-r-green-500
             {% elif app.status == 'Under Review' %} border-r-yellow-500
             {% elif app.status == 'Payment Due' %} border-r-blue-500
@@ -48,6 +48,11 @@
             {% else %} border-r-gray-400
             {% endif %}">
         
+        <!-- Download Button -->
+        <button onclick="downloadReceipt('receipt-{{ app.id }}', '{{ app.dossier_number }}')" class="absolute top-4 left-4 p-2 text-gray-400 hover:text-dzidGreen bg-gray-50 rounded-full transition-colors shadow-sm opacity-0 group-hover:opacity-100 z-10" title="تحميل الإيصال كصورة">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+        </button>
+
         <h3 class="text-lg font-bold text-gray-800 mb-1">رقم الملف: {{ app.dossier_number }}</h3>
         <p class="text-sm text-gray-500 mb-4">{{ app.get_housing_formula_display }} <span class="mx-1">|</span> {{ app.application_date|date:"Y-m-d" }}</p>
         
@@ -91,4 +96,31 @@
     {% endif %}
 </div>
 {% endif %}
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+    function downloadReceipt(elementId, dossierNumber) {
+        const element = document.getElementById(elementId);
+        if (!element) return;
+        
+        const btn = element.querySelector('button');
+        if(btn) btn.style.display = 'none';
+        
+        html2canvas(element, {
+            scale: 2,
+            backgroundColor: '#ffffff',
+            useCORS: true
+        }).then(canvas => {
+            if(btn) btn.style.display = ''; 
+            const link = document.createElement('a');
+            link.download = `receipt-${dossierNumber}.png`;
+            link.href = canvas.toDataURL("image/png");
+            link.click();
+        }).catch(err => {
+            if(btn) btn.style.display = '';
+            console.error('Error capturing receipt:', err);
+        });
+    }
+</script>
+
 {% endblock %}
