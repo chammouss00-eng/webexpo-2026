@@ -25,4 +25,7 @@ urlpatterns = [
     path('finance/', include('finance.urls')),
     path('helth/', include('helth.urls')),
     path('housing/', include('housing.urls')),
+
+    # Root route mapped implicitly to the base dashboard application
+    path('', lambda request: __import__('django.shortcuts').shortcuts.redirect('dashboard'), name='root'),
 ]
