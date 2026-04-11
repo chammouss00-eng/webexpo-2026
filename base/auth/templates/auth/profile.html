@@ -1,0 +1,71 @@
+{% extends 'base/base.html' %}
+
+{% block title %}الملف الشخصي | DziD{% endblock %}
+
+{% block content %}
+<div class="flex justify-center items-center py-6 px-4">
+    <!-- ID Card Container -->
+    <div class="w-full max-w-[480px] bg-gradient-to-br from-[#d4efdf] via-[#e9f7ef] to-[#f9ebea] rounded-[20px] shadow-2xl border-2 border-white/80 relative overflow-hidden flex flex-col p-6 transition-transform duration-300 hover:scale-[1.02]" dir="rtl">
+        <!-- Subtle Pattern -->
+        <div class="absolute inset-0 opacity-10 pointer-events-none mix-blend-multiply" style="background-image: url('https://www.transparenttextures.com/patterns/arabesque.png');"></div>
+
+        <!-- Top Header -->
+        <div class="flex justify-between items-center mb-5 relative z-10 border-b border-dzidGreen/20 pb-3">
+            <div class="flex items-center gap-3 w-full">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/e/e0/Emblem_of_Algeria.svg" alt="Emblem" class="w-11 h-11 object-contain drop-shadow-sm">
+                <div class="flex-1 text-center pr-2">
+                    <h2 class="text-[0.75rem] font-black text-dzidGreen leading-tight">الجمهورية الجزائرية الديمقراطية الشعبية</h2>
+                    <h3 class="text-[0.65rem] font-bold text-gray-600">République Algérienne Démocratique et Populaire</h3>
+                    <p class="text-[0.8rem] font-extrabold text-dzidGreen tracking-wider mt-1 bg-white/50 inline-block px-3 rounded-full">بطاقة التعريف الوطنية</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ID Card Body -->
+        <div class="flex gap-4 relative z-10">
+            <!-- Portrait Placeholder -->
+            <div class="flex flex-col items-center">
+                <div class="w-[85px] h-[110px] bg-white border-2 border-gray-200 rounded-md overflow-hidden shadow-inner flex items-center justify-center mb-1">
+                    <svg class="w-12 h-12 text-gray-300" fill="currentColor" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                </div>
+                <img src="https://upload.wikimedia.org/wikipedia/commons/7/77/Flag_of_Algeria.svg" alt="Flag" class="w-[30px] h-[20px] object-cover rounded-sm shadow-sm mt-1">
+            </div>
+
+            <!-- ID Information -->
+            <div class="flex-1 flex flex-col gap-2.5">
+                <div class="flex gap-2">
+                    <div class="w-1/2 p-2 rounded bg-white/60 shadow-sm border border-white">
+                        <span class="block text-[0.55rem] text-dzidGreen font-bold mb-0.5">اللقب / Nom</span>
+                        <span class="block text-[0.85rem] font-black text-gray-900">{{ user.last_name|default:"-" }}</span>
+                    </div>
+                    <div class="w-1/2 p-2 rounded bg-white/60 shadow-sm border border-white">
+                        <span class="block text-[0.55rem] text-dzidGreen font-bold mb-0.5">الاسم / Prénom</span>
+                        <span class="block text-[0.85rem] font-black text-gray-900">{{ user.first_name|default:"-" }}</span>
+                    </div>
+                </div>
+
+                <div class="p-2 rounded bg-white/60 shadow-sm border border-white">
+                    <span class="block text-[0.55rem] text-dzidGreen font-bold mb-0.5">تاريخ ومكان الميلاد / Date et lieu de naissance</span>
+                    <span class="block text-[0.85rem] font-black text-gray-900">
+                        {{ user.birth_date|date:"d-m-Y"|default:"-" }} بـ {{ user.birth_city|default:"-" }} ({{ user.birth_province|default:"-" }})
+                    </span>
+                </div>
+
+                <div class="p-2 rounded bg-white/80 shadow-sm border border-dzidGreen/30 relative overflow-hidden group">
+                    <div class="absolute inset-0 bg-dzidGreen/5 transform -skew-x-12 translate-x-full group-hover:translate-x-0 transition-transform duration-500"></div>
+                    <span class="block text-[0.55rem] text-dzidGreen font-bold mb-0.5">رقم التعريف الوطني / NIN</span>
+                    <span class="block text-lg font-black text-gray-900 tracking-widest font-mono">{{ user.id_number }}</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Machine Readable Zone (MRZ) -->
+        <div class="mt-5 pt-3 border-t border-dzidGreen/20 text-center relative z-10">
+            <div class="bg-white/80 p-2 rounded shadow-inner text-[0.7rem] font-mono font-bold tracking-widest text-gray-800 break-all leading-relaxed border border-gray-100">
+                I&lt;DZA{{ user.id_number }}&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;<br>
+                {{ user.last_name|upper|default:"XXXX" }}&lt;&lt;{{ user.first_name|upper|default:"XXXX" }}&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

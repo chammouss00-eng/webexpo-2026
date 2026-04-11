@@ -332,7 +332,7 @@
                         </button>
 
                         <!-- Profile Icon -->
-                        <a href="#" class="hover:text-dzidGreen hover:bg-gray-50 p-2 rounded-full transition-colors"
+                        <a href="{% url 'profile' %}" class="hover:text-dzidGreen hover:bg-gray-50 p-2 rounded-full transition-colors"
                             title="الملف الشخصي">
                             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -427,7 +427,7 @@
             </a>
 
             <!-- Profile -->
-            <a href="#" class="flex flex-col items-center group" title="الملف الشخصي">
+            <a href="{% url 'profile' %}" class="flex flex-col items-center group" title="الملف الشخصي">
                 <div
                     class="p-3 rounded-full text-gray-400 group-hover:text-dzidGreen group-hover:bg-dzidGreen/10 transition-all duration-300">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">

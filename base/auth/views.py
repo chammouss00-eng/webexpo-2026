@@ -87,6 +87,16 @@ def kyc_upload(request):
     
     return render(request, 'auth/kyc_upload.html')
 
+def profile(request):
+    user_id = request.session.get('user_id')
+    if not user_id:
+        return redirect('login')
+    
+    auth_service = AuthBaseService(Citizen)
+    user = auth_service.get_user({'id': user_id})
+    
+    return render(request, 'auth/profile.html', {'user': user})
+
 def logout(request):
     request.session.flush()
     return redirect('login')
