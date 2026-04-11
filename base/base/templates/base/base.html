@@ -1,0 +1,322 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}DziD - Government Services{% endblock %}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dzidGreen: '#0a402d',
+                        dzidDark: '#111827',
+                        dzidSoft: '#f8fafc',
+                        dzidAccent: '#fbbf24',
+                    },
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                },
+            },
+        };
+    </script>
+    <style>
+        .dzid-pattern {
+            background-image: url('https://www.transparenttextures.com/patterns/islamic-art.png');
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: linear-gradient(180deg, #eef2ff 0%, #f8fafc 100%);
+            color: #111827;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .page-shell {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .page-header {
+            background: radial-gradient(circle at top left, rgba(10, 64, 45, 0.22), transparent 35%),
+                        linear-gradient(180deg, #0a402d 0%, #0f523b 100%);
+            color: white;
+        }
+
+        .hero-card {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 3rem 1.5rem;
+        }
+
+        .hero-title {
+            font-size: clamp(2.4rem, 4vw, 3.6rem);
+            font-weight: 800;
+            line-height: 1.05;
+        }
+
+        .hero-title span {
+            color: #fbbf24;
+        }
+
+        .hero-copy {
+            max-width: 680px;
+            margin-top: 1rem;
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.8;
+        }
+
+        .hero-actions {
+            margin-top: 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .btn-hero {
+            padding: 1rem 1.8rem;
+            border-radius: 1rem;
+            font-weight: 700;
+            transition: all 0.25s ease;
+        }
+
+        .btn-hero:hover {
+            background: #f8fafc;
+        }
+
+        .main-container {
+            width: min(1200px, 100%);
+            margin: 0 auto;
+            padding: 2rem 1.5rem 3rem;
+            flex: 1;
+        }
+
+        .page-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #0a402d;
+            margin-bottom: 1.25rem;
+        }
+
+        .section-card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 1.5rem;
+            box-shadow: 0 22px 45px rgba(15, 23, 42, 0.08);
+            padding: 2rem;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.95rem 1.6rem;
+            border-radius: 0.95rem;
+            font-weight: 700;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary {
+            background: #0a402d;
+            color: white;
+            box-shadow: 0 18px 40px rgba(10, 64, 45, 0.12);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            background: #0d553d;
+        }
+
+        .btn-secondary {
+            background: #f8fafc;
+            color: #0a402d;
+            border: 1px solid #d1d5db;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #0a402d;
+            margin-bottom: 1rem;
+        }
+
+        .field-label {
+            display: block;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+            color: #374151;
+        }
+
+        .input-field,
+        .select-field,
+        .textarea-field {
+            width: 100%;
+            border: 1px solid #d1d5db;
+            border-radius: 1rem;
+            padding: 1rem 1.1rem;
+            background: #f8fafc;
+            color: #111827;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .input-field:focus,
+        .select-field:focus,
+        .textarea-field:focus {
+            border-color: #0a402d;
+            box-shadow: 0 0 0 4px rgba(10, 64, 45, 0.08);
+            background: white;
+        }
+
+        .phone-prefix {
+            display: inline-flex;
+            align-items: center;
+            padding: 1rem 1.2rem;
+            border-radius: 1rem 0 0 1rem;
+            background: #f3f4f6;
+            border: 1px solid #d1d5db;
+            border-right: none;
+            color: #4b5563;
+            font-weight: 700;
+        }
+
+        .input-group {
+            display: flex;
+            width: 100%;
+            gap: 0;
+        }
+
+        .upload-card {
+            border: 2px dashed #d1d5db;
+            border-radius: 1.25rem;
+            background: #ffffff;
+            padding: 2rem;
+            text-align: center;
+            transition: background 0.2s ease, border-color 0.2s ease;
+        }
+
+        .upload-card:hover {
+            border-color: #0a402d;
+            background: #f8fafc;
+        }
+
+        .upload-card p {
+            margin: 0.65rem 0;
+        }
+
+        .footer-panel {
+            padding: 2rem 1.5rem;
+            text-align: center;
+            color: #6b7280;
+            font-size: 0.95rem;
+            background: white;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .footer-flag-row {
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 1rem;
+            opacity: 0.88;
+        }
+
+        .footer-flag-row img {
+            height: 1.5rem;
+            border-radius: 0.25rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .alert-box {
+            border-radius: 1rem;
+            padding: 1rem 1.25rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .alert-success { background: #ecfdf5; color: #14532d; border: 1px solid #a7f3d0; }
+        .alert-error { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+        .alert-warning { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+
+        .card-small {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 1.25rem;
+            padding: 1.5rem;
+            box-shadow: 0 10px 30px rgba(15,23,42,0.05);
+        }
+
+        @media (max-width: 768px) {
+            .hero-actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .hero-card {
+                padding: 2rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-shell">
+        {% block header %}
+        <header class="page-header dzid-pattern">
+            <div class="hero-card">
+                <div class="flex flex-col gap-6">
+                    <div>
+                        <div class="hero-title">Dz<span>i</span>D</div>
+                        <p class="hero-copy">الخدمات الحكومية في هاتفك مع واجهة بسيطة آمنة وسريعة التصفح.</p>
+                    </div>
+                    <div class="hero-actions">
+                        <a href="{% url 'dashboard' %}" class="btn btn-hero">لوحة التحكم</a>
+                        <a href="{% url 'login' %}" class="btn btn-primary">دخول المنصة</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+        {% endblock %}
+
+        <main class="main-container">
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert-box {% if message.tags %}alert-{{ message.tags }}{% else %}alert-success{% endif %}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            {% block content %}{% endblock %}
+        </main>
+
+        {% block footer %}
+        <footer class="footer-panel">
+            الجمهورية الجزائرية الديمقراطية الشعبية
+            <div class="footer-flag-row">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/7/77/Flag_of_Algeria.svg" alt="Flag">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/e/e0/Emblem_of_Algeria.svg" alt="Seal">
+            </div>
+        </footer>
+        {% endblock %}
+    </div>
+</body>
+</html>

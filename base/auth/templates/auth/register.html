@@ -1,0 +1,81 @@
+{% extends 'base/base.html' %}
+
+{% block title %}DziD - التسجيل{% endblock %}
+
+{% block header %}
+<div class="bg-dzidGreen p-8 text-center dzid-pattern shadow-lg">
+    <div class="max-w-6xl mx-auto">
+        <div class="text-white text-5xl font-bold tracking-wider mb-2">
+            Dz<span class="text-yellow-500">i</span>D
+        </div>
+        <p class="text-white/90 text-lg">الخدمات الحكومية في هاتفك</p>
+    </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="min-h-screen flex flex-col items-center justify-center p-4 bg-white">
+    <div class="w-full max-w-md bg-white rounded-2xl shadow-2xl overflow-hidden border border-gray-100">
+        
+        <div class="p-8">
+            <h2 class="text-2xl font-bold text-dzidDark mb-6 text-center">إنشاء حساب جديد</h2>
+            
+            {% if messages %}
+                <div class="mb-6">
+                    {% for message in messages %}
+                        <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-lg mb-3">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+            
+            <form method="post" class="space-y-4">
+                {% csrf_token %}
+                <div>
+                    <label for="id_number" class="block text-sm font-semibold text-dzidDark mb-1">رقم البطاقة الوطنية</label>
+                    <input type="text" id="id_number" name="id_number"
+                        placeholder="12345678901234"
+                        class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-dzidGreen focus:border-dzidGreen outline-none transition-all duration-200 bg-gray-50 text-dzidDark" required>
+                </div>
+
+                <div>
+                    <label for="phone_number" class="block text-sm font-semibold text-dzidDark mb-1">رقم الهاتف</label>
+                    <div class="relative flex">
+                        <span class="inline-flex items-center px-3 bg-gray-100 border border-l-0 border-gray-300 rounded-r-lg text-gray-500 text-sm">
+                            +213
+                        </span>
+                        <input type="tel" id="phone_number" name="phone_number"
+                            placeholder="0XXXXXXXXX"
+                            class="w-full px-4 py-3 rounded-l-lg border border-gray-300 focus:ring-2 focus:ring-dzidGreen focus:border-dzidGreen outline-none transition-all duration-200 bg-gray-50 text-dzidDark" required>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="email" class="block text-sm font-semibold text-dzidDark mb-1">البريد الإلكتروني</label>
+                    <input type="email" id="email" name="email"
+                        placeholder="example@email.com"
+                        class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-dzidGreen focus:border-dzidGreen outline-none transition-all duration-200 bg-gray-50 text-dzidDark" required>
+                </div>
+
+                <div>
+                    <label for="password" class="block text-sm font-semibold text-dzidDark mb-1">كلمة المرور</label>
+                    <input type="password" id="password" name="password"
+                        placeholder="••••••••"
+                        class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-dzidGreen focus:border-dzidGreen outline-none transition-all duration-200 bg-gray-50 text-dzidDark" required>
+                </div>
+
+                <button type="submit" 
+                    class="w-full bg-dzidGreen hover:bg-opacity-90 text-white font-bold py-3.5 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 active:scale-[0.98] mt-6">
+                    إنشاء حساب
+                </button>
+            </form>
+
+            <div class="mt-6 text-center text-sm">
+                <p class="text-dzidDark/60 mb-3">لديك حساب بالفعل؟</p>
+                <a href="{% url 'login' %}" class="text-dzidGreen hover:underline font-semibold">سجل الدخول</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

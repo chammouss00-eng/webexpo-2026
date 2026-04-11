@@ -1,0 +1,36 @@
+from django.db import models
+
+# Create your models here.
+
+class KYCstatus(models.TextChoices):
+    PENDING = 'pending', 'Pending'
+    APPROVED = 'approved', 'Approved'
+    REJECTED = 'rejected', 'Rejected'
+
+class Citizen(models.Model):
+    first_name = models.CharField(max_length=255, blank=True, null=True)
+    last_name = models.CharField(max_length=255, blank=True, null=True)
+    birth_date = models.DateField(blank=True, null=True)
+    birth_city = models.CharField(max_length=255, blank=True, null=True)
+    birth_province = models.CharField(max_length=255, blank=True, null=True)
+    birth_act_number = models.CharField(max_length=100, blank=True, null=True)
+    id_number = models.CharField(max_length=100, unique=True)
+
+    phone_number = models.CharField(max_length=20)
+    name = models.CharField(max_length=255, blank=True, null=True)
+    email = models.EmailField(unique=True)
+    password = models.CharField(max_length=255)
+    status = models.CharField(max_length=20, choices=KYCstatus.choices, default=KYCstatus.PENDING)
+
+    def __str__(self):
+        return self.last_name + ' ' + self.first_name
+
+
+
+class Kyc(models.Model):
+    citizen = models.OneToOneField(Citizen, on_delete=models.CASCADE, related_name='kyc')
+    status = models.CharField(max_length=20, choices=KYCstatus.choices, default=KYCstatus.PENDING)
+    document = models.FileField(upload_to='kyc_documents/', null=True, blank=True)
+
+    def __str__(self):
+        return f"KYC for {self.citizen.name} - {self.status}"
