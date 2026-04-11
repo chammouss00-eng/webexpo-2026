@@ -34,11 +34,14 @@
 
 ---
 
+<<<<<<< HEAD
 ## 🌐 Endpoints Documentation
 For a complete list of URL routes and platform features, see [ENDPOINTS.md](./ENDPOINTS.md).
 
 ---
 
+=======
+>>>>>>> 3039171c15732390e0bcf08351c4041fb3de5c0c
 ## 🛠️ Technology Stack
 
 *   **Backend**: Python / Django
@@ -96,4 +99,8 @@ Use the primary test account to explore all features instantly:
 *   `transport/`: Vehicle registration and transport dues.
 
 ---
+<<<<<<< HEAD
 *Created with ❤️ for the future of Digital Algeria.*
+=======
+*Created with ❤️ for the future of Digital Algeria.*
+>>>>>>> 3039171c15732390e0bcf08351c4041fb3de5c0c
