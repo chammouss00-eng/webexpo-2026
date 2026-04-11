@@ -306,6 +306,7 @@
                         </a>
                     </div>
                     <div class="flex items-center gap-2 sm:gap-4 text-gray-400">
+                        {% if request.session.user_id %}
                         <!-- Dashboard Icon -->
                         <a href="{% url 'dashboard' %}"
                             class="hover:text-dzidGreen hover:bg-gray-50 p-2 rounded-full transition-colors"
@@ -354,6 +355,26 @@
                                 </path>
                             </svg>
                         </a>
+                        {% else %}
+                        <!-- Login -->
+                        <a href="{% url 'login' %}"
+                            class="hover:text-dzidGreen hover:bg-gray-50 p-2 rounded-full transition-colors flex items-center gap-2 text-sm font-bold"
+                            title="تسجيل الدخول">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
+                            </svg>
+                            دخول
+                        </a>
+                        <!-- Register -->
+                        <a href="{% url 'register' %}"
+                            class="bg-dzidGreen text-white px-4 py-2 rounded-full hover:bg-opacity-90 transition shadow-md text-sm font-bold flex items-center gap-2"
+                            title="إنشاء حساب">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"></path>
+                            </svg>
+                            إنشاء حساب
+                        </a>
+                        {% endif %}
                     </div>
                 </div>
             </div>
@@ -367,9 +388,16 @@
                         <div class="hero-title">Dz<span>i</span>D</div>
                         <p class="hero-copy">الخدمات الحكومية في هاتفك مع واجهة بسيطة آمنة وسريعة التصفح.</p>
                     </div>
+                    {% if request.session.user_id %}
                     <div class="hero-actions">
-                        <a href="{% url 'dashboard' %}" class="btn btn-hero">لوحة التحكم</a>
+                        <a href="{% url 'dashboard' %}" class="btn btn-hero text-dzidGreen bg-white">لوحة التحكم</a>
                     </div>
+                    {% else %}
+                    <div class="hero-actions">
+                        <a href="{% url 'login' %}" class="btn btn-hero text-dzidGreen bg-white">ابدأ الآن</a>
+                        <a href="{% url 'register' %}" class="btn btn-hero text-white border-2 border-white/30 hover:bg-white/10">إنشاء حساب جديد</a>
+                    </div>
+                    {% endif %}
                 </div>
             </div>
         </header>
@@ -405,6 +433,7 @@
         </footer>
         {% endblock %}
 
+        {% if request.session.user_id %}
         <!-- Premium Floating Bottom Navbar -->
         <nav
             class="fixed bottom-6 left-1/2 transform -translate-x-1/2 bg-white/95 backdrop-blur-md border border-gray-200/60 shadow-[0_8px_30px_rgb(0,0,0,0.12)] rounded-full z-[60] px-6 py-2 flex items-center gap-10">
@@ -446,6 +475,7 @@
                 </div>
             </a>
         </nav>
+        {% endif %}
     </div>
 </body>
 

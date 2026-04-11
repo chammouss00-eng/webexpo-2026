@@ -8,11 +8,14 @@ Usage:
 """
 
 import random
+import os
 from datetime import date, timedelta
 from decimal import Decimal
 
 from django.contrib.auth.hashers import make_password
 from django.core.management.base import BaseCommand
+from django.core.files.base import ContentFile
+from django.conf import settings
 
 from auth.models import Citizen, Kyc, KYCstatus, Notification
 from administrative.models import AdministrativeDocument
@@ -80,6 +83,9 @@ def _rand_past(min_d=10, max_d=400):
 def _rand_future(min_d=30, max_d=730):
     return date.today() + timedelta(days=random.randint(min_d, max_d))
 
+def _create_dummy_file(name, content="Dummy content for testing purposes."):
+    return ContentFile(content.encode('utf-8'), name=name)
+
 
 # ─── Command ─────────────────────────────────────────────────────────────────
 class Command(BaseCommand):
@@ -101,6 +107,19 @@ class Command(BaseCommand):
 
         if flush:
             self.stdout.write(self.style.WARNING("[1/6] Flushing existing data..."))
+            
+            # Delete physical files in media before flushing DB
+            import shutil
+            media_root = getattr(settings, 'MEDIA_ROOT', None)
+            if media_root and os.path.exists(media_root):
+                for item in os.listdir(media_root):
+                    item_path = os.path.join(media_root, item)
+                    try:
+                        if os.path.isfile(item_path): os.unlink(item_path)
+                        elif os.path.isdir(item_path): shutil.rmtree(item_path)
+                    except Exception as e:
+                        self.stdout.write(f"Error deleting {item_path}: {e}")
+
             Notification.objects.all().delete()
             Kyc.objects.all().delete()
             AdministrativeDocument.objects.all().delete()
@@ -111,7 +130,7 @@ class Command(BaseCommand):
             HousingApplication.objects.all().delete()
             TransportDue.objects.all().delete()
             Vehicle.objects.all().delete()
-            Citizen.objects.all().delete()
+            # Citizen.objects.all().delete()
         else:
             self.stdout.write(self.style.NOTICE("[1/6] --no-flush: appending to existing data."))
 
@@ -121,18 +140,22 @@ class Command(BaseCommand):
         used_ids    = set(Citizen.objects.values_list('id_number', flat=True))
         used_emails = set(Citizen.objects.values_list('email', flat=True))
 
-        primary = Citizen.objects.create(
-            first_name="Ahmed", last_name="Benali",
-            birth_date=date(1990, 5, 20),
-            birth_city="Algiers", birth_province="Alger",
-            birth_act_number="ACT-0001",
-            id_number="199005200101001",
-            phone_number="+213555123456",
-            email="test@dzid.dz",
-            password=make_password("password123"),
-            status=KYCstatus.APPROVED,
-        )
-        Kyc.objects.create(citizen=primary, status=KYCstatus.APPROVED)
+        primary = Citizen.objects.filter(email="chammouss45@gmail.com").first()
+
+        primary.first_name="Ahmed"
+        primary.last_name="Benali"
+        primary.birth_date=date(1990, 5, 20)
+        primary.birth_city="Algiers"
+        primary.birth_province="Alger"
+        primary.birth_act_number="ACT-0001"
+        primary.id_number="199005200101001"
+        primary.phone_number="+213555123456"
+        primary.status=KYCstatus.APPROVED
+        primary.save()
+        # Seed KYC with actual dummy file
+        k_primary = Kyc.objects.create(citizen=primary, status=KYCstatus.APPROVED)
+        k_primary.document.save('kyc_ahmed.pdf', _create_dummy_file('kyc_ahmed.pdf', "Official ID Scan for Ahmed"))
+        
         used_ids.add(primary.id_number)
         used_emails.add(primary.email)
         citizens.append(primary)
@@ -157,7 +180,9 @@ class Command(BaseCommand):
                 email=em, password=make_password("password123"),
                 status=ks,
             )
-            Kyc.objects.create(citizen=c, status=ks)
+            k = Kyc.objects.create(citizen=c, status=ks)
+            if ks != KYCstatus.PENDING:
+                k.document.save(f'kyc_{c.id}.pdf', _create_dummy_file(f'kyc_{c.id}.pdf', f"KYC Document for {c.first_name}"))
             citizens.append(c)
 
         # ── Step 3: System master records ────────────────────────────────────
@@ -204,13 +229,15 @@ class Command(BaseCommand):
             for dt_val, _ in AdministrativeDocument.DocumentType.choices:
                 if is_primary or random.choice([True, False]):
                     iss = _rand_past(10, 180)
-                    AdministrativeDocument.objects.create(
+                    doc = AdministrativeDocument.objects.create(
                         user=c, document_type=dt_val,
                         issued_date=iss,
                         expiration_date=iss + timedelta(days=random.choice([30, 90, 365])),
                         extra_metadata={"full_name": f"{c.first_name} {c.last_name}",
                                         "id_number": c.id_number},
                     )
+                    # Seed with physical file
+                    doc.document_file.save(f'{dt_val}_{c.id}.pdf', _create_dummy_file(f'{dt_val}_{c.id}.pdf', f"Official {dt_val} for {c.first_name} {c.last_name}"))
 
             # Tax Dues — one per tax
             for tax in taxes:

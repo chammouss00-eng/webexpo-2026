@@ -73,6 +73,22 @@
                 </div>
                 <p class="text-[0.6rem] text-gray-400 mt-2 font-mono">REF-{{ document.id }}-DZA</p>
             </div>
+
+            {% if document.document_file %}
+            <!-- Download Section -->
+            <div class="mt-8">
+                <a href="{{ document.document_file.url }}" target="_blank"
+                   class="w-full flex items-center justify-center gap-2 bg-dzidGreen text-white font-bold py-3.5 rounded-xl shadow-lg hover:bg-opacity-90 transition-all text-sm">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                    </svg>
+                    تحميل النسخة الرقمية (PDF)
+                </a>
+                <p class="text-[0.6rem] text-center text-gray-400 mt-3 px-4">
+                    هذه النسخة الرقمية محمية برمز تشفير رسمي ومعترف بها لدى جميع الهيئات الإدارية.
+                </p>
+            </div>
+            {% endif %}
         </div>
 
         <!-- Footer -->

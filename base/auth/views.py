@@ -4,6 +4,8 @@ from .models import Citizen, Kyc
 from .services import AuthBaseService, KYCservice
 
 def register(request):
+    if request.session.get('user_id'):
+        return redirect('dashboard')
     if request.method == 'POST':
         id_number = request.POST.get('id_number')
         phone_number = request.POST.get('phone_number')
@@ -38,6 +40,8 @@ def register(request):
     return render(request, 'auth/register.html')
 
 def login(request):
+    if request.session.get('user_id'):
+        return redirect('dashboard')
     if request.method == 'POST':
         email = request.POST.get('email')
         password = request.POST.get('password')
