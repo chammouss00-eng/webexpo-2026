@@ -6,79 +6,77 @@
 <div class="max-w-6xl mx-auto">
 
     <!-- Digital ID Card Section -->
-    <div class="mb-8">
+    <div class="mb-10">
         <h2 class="text-2xl font-bold text-dzidDark mb-6">بطاقتك الرقمية</h2>
-        <div
-            class="bg-gradient-to-b from-dzidGreen to-dzidGreen/95 rounded-2xl shadow-2xl overflow-hidden border border-dzidGreen/30 hover:shadow-3xl transition-all duration-300">
-            <div class="dzid-pattern p-3 sm:p-4 md:p-6 lg:p-8 text-white">
-                <div class="flex flex-col lg:flex-row gap-4 lg:gap-6">
-                    <!-- Profile Info -->
-                    <div class="flex-1 min-w-0">
-                        <div class="space-y-3 sm:space-y-4 border-t border-white/20 pt-4 sm:pt-6">
-                            {% if user.get_full_name %}
-                            <div class="min-w-0">
-                                <p class="text-xs sm:text-sm font-semibold text-white/75 mb-0.5">الاسم</p>
-                                <p class="text-sm sm:text-base md:text-lg font-bold truncate">{{ user.get_full_name }}
-                                </p>
-                            </div>
-                            {% endif %}
+        
+        <!-- Realistic Mini ID Card Container -->
+        <div class="max-w-md bg-white rounded-xl shadow-[0_8px_30px_rgb(0,0,0,0.08)] overflow-hidden relative border border-gray-200 transition-transform duration-300 hover:-translate-y-1">
+            
+            <!-- Top Algerian Motif Band -->
+            <div class="h-1.5 w-full bg-gradient-to-r from-green-600 via-white to-red-600"></div>
 
-                            <!-- ID and Birth Date -->
-                            <div class="grid grid-cols-2 gap-2 sm:gap-4">
-                                <div class="min-w-0">
-                                    <p class="text-xs sm:text-sm font-semibold text-white/75 mb-0.5">الرقم</p>
-                                    <p class="text-xs sm:text-sm md:text-base font-mono truncate">{{ user.id_number }}
-                                    </p>
-                                </div>
-                                {% if user.birth_date %}
-                                <div class="min-w-0">
-                                    <p class="text-xs sm:text-sm font-semibold text-white/75 mb-0.5">الميلاد</p>
-                                    <p class="text-xs sm:text-sm md:text-base font-semibold">{{
-                                        user.birth_date|date:"d/m/Y" }}</p>
-                                </div>
-                                {% endif %}
-                            </div>
-
-                            <!-- City and Province -->
-                            {% if user.birth_city or user.birth_province %}
-                            <div class="grid grid-cols-2 gap-2 sm:gap-4">
-                                {% if user.birth_city %}
-                                <div class="min-w-0">
-                                    <p class="text-xs sm:text-sm font-semibold text-white/75 mb-0.5">المدينة</p>
-                                    <p class="text-xs sm:text-sm truncate">{{ user.birth_city }}</p>
-                                </div>
-                                {% endif %}
-                                {% if user.birth_province %}
-                                <div class="min-w-0">
-                                    <p class="text-xs sm:text-sm font-semibold text-white/75 mb-0.5">الولاية</p>
-                                    <p class="text-xs sm:text-sm truncate">{{ user.birth_province }}</p>
-                                </div>
-                                {% endif %}
-                            </div>
-                            {% endif %}
-
-                            <!-- Footer with Date -->
-                            <div
-                                class="border-t border-white/20 pt-3 sm:pt-4 mt-3 sm:mt-4 flex justify-between items-center">
-                                <div>
-                                    <p class="text-xs sm:text-sm font-semibold text-white/75 mb-0.5">التاريخ</p>
-                                    <p class="text-xs sm:text-sm font-semibold">{% now "d/m/Y" %}</p>
-                                </div>
-                                <div class="text-right">
-                                    <p class="text-xs sm:text-sm font-semibold text-white/75">الجمهورية الجزائرية</p>
-                                </div>
-                            </div>
+            <div class="p-5">
+                <!-- ID Header -->
+                <div class="flex justify-between items-start mb-5 border-b border-gray-100 pb-3">
+                    <div class="flex items-center gap-2.5">
+                        <svg viewBox="0 0 100 100" fill="currentColor" class="w-8 h-8 text-dzidGreen drop-shadow-sm">
+                            <circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="2 1"/>
+                            <circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="1.5" />
+                            <path d="M62 30c-13.8 0-25 11.2-25 25s11.2 25 25 25c2.7 0 5.4-.4 7.8-1.2-4 3.1-9.3 5-15 5-13.3 0-24.2-11.8-24.2-26.4 0-14.6 10.9-26.4 24.2-26.4 5.7 0 11 1.9 15 5-2.4-.7-5.1-1-7.8-1z"/>
+                            <polygon points="65,40 68,49 78,49 70,55 73,64 65,58 57,64 60,55 52,49 62,49" fill="#eab308"/>
+                        </svg>
+                        <div>
+                            <h3 class="text-[0.65rem] font-bold text-dzidGreen leading-tight">الجمهورية الجزائرية</h3>
+                            <p class="text-[0.55rem] text-gray-500 font-semibold tracking-wide">Identité Numérique</p>
                         </div>
                     </div>
+                    <img src="https://flagcdn.com/w40/dz.png" alt="Flag" class="w-7 h-[18px] object-cover rounded-sm shadow-sm border border-gray-100 mt-1">
+                </div>
 
-                    <!-- QR Code -->
-                    <div class="flex flex-col items-center justify-center lg:border-r border-white/20 lg:pr-4 md:pr-6">
-                        <div class="bg-white p-1.5 sm:p-2 md:p-3 lg:p-4 rounded-lg shadow-lg">
-                            <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data={{ user.id_number }}"
-                                alt="QR Code" class="w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32 lg:w-40 lg:h-40">
+                <!-- Main Content Row -->
+                <div class="flex gap-4">
+                    <!-- Avatar Area -->
+                    <div class="w-[70px] h-[90px] bg-white border-2 border-gray-200 rounded shadow-inner flex-shrink-0 overflow-hidden relative">
+                        <img src="https://ui-avatars.com/api/?name={{ user.first_name|default:'Citoyen' }}+{{ user.last_name|default:'DZ' }}&background=e9f7ef&color=0a402d&size=150&font-size=0.33&bold=true" alt="Photo" class="w-full h-full object-cover">
+                    </div>
+
+                    <!-- Personal Information -->
+                    <div class="flex-1 flex flex-col justify-center space-y-3">
+                        <div>
+                            <span class="block text-[0.55rem] text-gray-500 font-bold mb-0.5">الاسم واللقب / Nom & Prénom</span>
+                            <span class="block text-sm font-black text-gray-900 leading-none">{{ user.get_full_name|default:"CITOYEN ALGERIEN" }}</span>
+                        </div>
+                        
+                        <div>
+                            <span class="block text-[0.55rem] text-gray-500 font-bold mb-0.5">رقم التعريف الوطني / NIN</span>
+                            <span class="block text-[0.8rem] font-bold text-dzidGreen tracking-widest font-mono">{{ user.id_number|default:"-" }}</span>
+                        </div>
+                        
+                        {% if user.birth_date %}
+                        <div>
+                            <span class="block text-[0.55rem] text-gray-500 font-bold mb-0.5">تاريخ الميلاد / Né(e) le</span>
+                            <span class="block text-xs font-bold text-gray-800">{{ user.birth_date|date:"d/m/Y" }}</span>
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- QR Authentication Block -->
+                    <div class="flex flex-col items-center justify-end pl-2">
+                        <div class="p-1 bg-white border border-gray-200 rounded shadow-sm">
+                            <img src="https://api.qrserver.com/v1/create-qr-code/?size=80x80&data={{ user.id_number|default:'000' }}" alt="QR Authentication" class="w-14 h-14 opacity-90">
                         </div>
                     </div>
                 </div>
+            </div>
+
+            <!-- Footer Authentication Banner -->
+            <div class="bg-gradient-to-r from-gray-50 to-gray-100 px-5 py-2 border-t border-gray-200 flex justify-between items-center relative overflow-hidden">
+                <div class="absolute inset-x-0 h-full bg-[url('https://www.transparenttextures.com/patterns/islamic-art.png')] opacity-[0.03]"></div>
+                <span class="text-[0.6rem] font-bold text-gray-400 relative z-10 flex items-center gap-1">
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                    DziD Verified
+                </span>
+                <span class="text-[0.65rem] font-black text-dzidGreen relative z-10">✓ صالح (Valide)</span>
             </div>
         </div>
     </div>
