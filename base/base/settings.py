@@ -40,6 +40,7 @@ INSTALLED_APPS = [
     'auth',
     'administrative',
     'transport',
+    'finance',
 ]
 
 MIDDLEWARE = [
