@@ -34,9 +34,8 @@
     <div class="space-y-3">
         {% for item in documents %}
         <a href="{% url 'document_detail' item.obj.id %}"
-           class="flex items-center gap-4 bg-white border border-gray-100 rounded-xl p-4 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 block">
-            <div class="w-12 h-12 rounded-xl flex items-center justify-center text-2xl flex-shrink-0
-                {% if item.expired %}bg-red-50{% else %}bg-green-50{% endif %}">
+            class="flex items-center gap-4 bg-white border border-gray-100 rounded-xl p-4 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 block">
+            <div class="w-12 h-12 rounded-xl flex items-center justify-center text-2xl flex-shrink-0 bg-gray-50">
                 {{ item.icon }}
             </div>
             <div class="flex-1 min-w-0">
@@ -45,15 +44,9 @@
                     صدرت: {{ item.obj.issued_date|date:"d/m/Y" }} &bull; تنتهي: {{ item.obj.expiration_date|date:"d/m/Y" }}
                 </p>
             </div>
-            <div class="flex-shrink-0">
-                {% if item.expired %}
-                <span class="bg-red-100 text-red-700 text-xs font-bold px-3 py-1 rounded-full">منتهية</span>
-                {% else %}
-                <span class="bg-green-100 text-green-700 text-xs font-bold px-3 py-1 rounded-full">{{ item.days_left }} يوم</span>
-                {% endif %}
-            </div>
-            <svg class="w-4 h-4 text-gray-300 flex-shrink-0 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+            <svg class="w-4 h-4 text-gray-300 flex-shrink-0 rotate-180" fill="none" stroke="currentColor"
+                viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
             </svg>
         </a>
         {% endfor %}
