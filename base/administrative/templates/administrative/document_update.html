@@ -1,0 +1,86 @@
+{% extends 'base/base.html' %}
+
+{% block title %}تجديد الوثيقة - DziD{% endblock %}
+
+{% block content %}
+<div class="max-w-lg mx-auto mt-4">
+
+    <!-- Back -->
+    <a href="{% url 'document_detail' document.id %}" class="flex items-center gap-2 text-gray-500 hover:text-dzidGreen text-sm font-semibold mb-6 transition-colors">
+        <svg class="w-4 h-4 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+        </svg>
+        العودة
+    </a>
+
+    <div class="mb-5">
+        <h1 class="text-2xl font-bold text-dzidDark">تعديل الوثيقة</h1>
+        <p class="text-gray-500 text-sm mt-1">يمكنك تجديد الوثيقة الحالية أو تغيير نوعها</p>
+    </div>
+
+    <!-- Current State Card -->
+    <div class="bg-gray-50 border border-gray-200 rounded-xl p-4 mb-6 flex items-center gap-3">
+        <span class="text-3xl">{{ icon }}</span>
+        <div>
+            <p class="text-xs text-gray-500 font-bold">الوثيقة الحالية</p>
+            <p class="font-black text-gray-900 text-sm">{{ document.get_document_type_display }}</p>
+            <p class="text-xs text-gray-400 mt-0.5">تنتهي: {{ document.expiration_date|date:"d/m/Y" }}</p>
+        </div>
+    </div>
+
+    <form method="POST" class="bg-white border border-gray-100 rounded-2xl shadow-sm p-6 space-y-6">
+        {% csrf_token %}
+
+        <!-- Option 1: Renew same type -->
+        <div>
+            <h2 class="text-sm font-bold text-gray-700 mb-3">الخيار 1 — تجديد نفس الوثيقة</h2>
+            <button type="submit" name="action" value="renew"
+                class="w-full flex items-center justify-center gap-2 bg-dzidGreen text-white font-bold py-3 rounded-xl shadow hover:bg-opacity-90 transition-all text-sm">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                </svg>
+                تجديد {{ document.get_document_type_display }}
+            </button>
+        </div>
+
+        <div class="relative flex items-center">
+            <div class="flex-grow border-t border-gray-200"></div>
+            <span class="mx-3 text-xs text-gray-400 font-semibold">أو</span>
+            <div class="flex-grow border-t border-gray-200"></div>
+        </div>
+
+        <!-- Option 2: Change type -->
+        <div>
+            <h2 class="text-sm font-bold text-gray-700 mb-3">الخيار 2 — تغيير نوع الوثيقة</h2>
+            <div class="space-y-2 mb-4">
+                {% for value, label in document_types %}
+                {% if value != document.document_type %}
+                <label class="flex items-center gap-3 p-3 border border-gray-200 rounded-xl cursor-pointer hover:border-dzidGreen hover:bg-green-50/30 transition-all has-[:checked]:border-dzidGreen has-[:checked]:bg-green-50">
+                    <input type="radio" name="document_type" value="{{ value }}" class="accent-dzidGreen w-4 h-4 flex-shrink-0">
+                    <div>
+                        <p class="font-bold text-gray-800 text-sm">{{ label }}</p>
+                        <p class="text-xs text-gray-400">
+                            {% if value == 'residence_certificate' %}صالحة 3 أشهر{% endif %}
+                            {% if value == 'family_certificate' %}صالحة سنة{% endif %}
+                            {% if value == 'lost_documents_declaration' %}صالحة شهر{% endif %}
+                            {% if value == 'insurance_id' %}صالحة سنة{% endif %}
+                        </p>
+                    </div>
+                </label>
+                {% endif %}
+                {% endfor %}
+            </div>
+            <button type="submit" name="action" value="change"
+                class="w-full flex items-center justify-center gap-2 bg-blue-600 text-white font-bold py-3 rounded-xl shadow hover:bg-blue-700 transition-all text-sm">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/>
+                </svg>
+                تطبيق النوع الجديد
+            </button>
+        </div>
+    </form>
+
+</div>
+{% endblock %}

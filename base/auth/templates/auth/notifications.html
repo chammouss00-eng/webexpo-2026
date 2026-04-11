@@ -1,0 +1,86 @@
+{% extends 'base/base.html' %}
+
+{% block title %}الإشعارات - DziD{% endblock %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto mt-4">
+
+    <!-- Header -->
+    <div class="flex items-center justify-between mb-6">
+        <div>
+            <h1 class="text-2xl font-bold text-dzidDark">الإشعارات</h1>
+            <p class="text-gray-500 text-sm mt-0.5">
+                {% if unread_count > 0 %}
+                    لديك <span class="font-bold text-dzidGreen">{{ unread_count }}</span> إشعار غير مقروء
+                {% else %}
+                    جميع الإشعارات مقروءة
+                {% endif %}
+            </p>
+        </div>
+        {% if unread_count > 0 %}
+        <form method="POST" id="mark-all-form">
+            {% csrf_token %}
+            <button type="submit" class="text-xs font-bold text-dzidGreen hover:underline bg-green-50 px-4 py-2 rounded-xl border border-green-100 transition-all hover:bg-green-100">
+                تحديد الكل كمقروء
+            </button>
+        </form>
+        {% endif %}
+    </div>
+
+    <!-- Notification List -->
+    {% if notifications %}
+    <div class="space-y-3">
+        {% for notif in notifications %}
+        <div class="flex gap-4 p-4 rounded-xl border transition-all
+            {% if not notif.is_read %}bg-green-50/60 border-green-200{% else %}bg-white border-gray-100{% endif %}
+            shadow-sm hover:shadow-md">
+
+            <!-- Icon -->
+            <div class="w-10 h-10 rounded-full flex-shrink-0 flex items-center justify-center text-lg
+                {% if notif.notif_type == 'success' %}bg-green-100{% elif notif.notif_type == 'warning' %}bg-yellow-100{% elif notif.notif_type == 'alert' %}bg-red-100{% else %}bg-blue-100{% endif %}">
+                {% if notif.notif_type == 'success' %}✅
+                {% elif notif.notif_type == 'warning' %}⚠️
+                {% elif notif.notif_type == 'alert' %}🚨
+                {% else %}ℹ️
+                {% endif %}
+            </div>
+
+            <!-- Content -->
+            <div class="flex-1 min-w-0">
+                <div class="flex items-start justify-between gap-2">
+                    <p class="font-bold text-gray-900 text-sm leading-snug">{{ notif.title }}</p>
+                    {% if not notif.is_read %}
+                    <span class="w-2 h-2 rounded-full bg-dzidGreen flex-shrink-0 mt-1.5"></span>
+                    {% endif %}
+                </div>
+                {% if notif.body %}
+                <p class="text-xs text-gray-600 mt-1 leading-relaxed">{{ notif.body }}</p>
+                {% endif %}
+                <div class="flex items-center gap-3 mt-2">
+                    <span class="text-[0.65rem] text-gray-400 font-semibold">{{ notif.created_at|timesince }} مضت</span>
+                    {% if notif.url %}
+                    <a href="{{ notif.url }}" class="text-[0.65rem] font-bold text-dzidGreen hover:underline">عرض التفاصيل ←</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-14 text-center">
+        <p class="text-5xl mb-4">🔔</p>
+        <h3 class="text-lg font-bold text-gray-700 mb-2">لا توجد إشعارات</h3>
+        <p class="text-sm text-gray-400">سنعلمك هنا بأي تحديثات مهمة على ملفك</p>
+    </div>
+    {% endif %}
+
+</div>
+
+<script>
+// Auto mark-all on page load via fetch
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.getElementById('mark-all-form');
+    // We let the explicit button submit the form; nothing auto
+});
+</script>
+{% endblock %}

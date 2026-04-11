@@ -100,3 +100,34 @@ def profile(request):
 def logout(request):
     request.session.flush()
     return redirect('login')
+
+
+def notifications(request):
+    user_id = request.session.get('user_id')
+    if not user_id:
+        return redirect('login')
+
+    from .models import Notification
+    from django.http import JsonResponse
+
+    user = Citizen.objects.filter(id=user_id).first()
+    if not user:
+        return redirect('login')
+
+    # Mark all as read when page is opened
+    if request.method == 'POST':
+        notif_id = request.POST.get('notif_id')
+        if notif_id:
+            Notification.objects.filter(id=notif_id, citizen=user).update(is_read=True)
+        else:
+            Notification.objects.filter(citizen=user, is_read=False).update(is_read=True)
+        return JsonResponse({'status': 'ok'})
+
+    notifs = Notification.objects.filter(citizen=user)
+    unread_count = notifs.filter(is_read=False).count()
+
+    return render(request, 'auth/notifications.html', {
+        'user': user,
+        'notifications': notifs,
+        'unread_count': unread_count,
+    })

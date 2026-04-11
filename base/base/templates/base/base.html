@@ -317,8 +317,8 @@
                             </svg>
                         </a>
 
-                        <!-- Notifications Notification Bell -->
-                        <button
+                        <!-- Notifications bell -->
+                        <a href="{% url 'notifications' %}"
                             class="hover:text-dzidGreen hover:bg-gray-50 p-2 rounded-full transition-colors relative"
                             title="الإشعارات">
                             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -329,7 +329,7 @@
                             <!-- Unread badge indicator -->
                             <span
                                 class="absolute top-1.5 right-1.5 block w-2.5 h-2.5 bg-red-500 rounded-full ring-2 ring-white"></span>
-                        </button>
+                        </a>
 
                         <!-- Profile Icon -->
                         <a href="{% url 'profile' %}"

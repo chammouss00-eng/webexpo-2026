@@ -36,3 +36,25 @@ class Kyc(models.Model):
 
     def __str__(self):
         return f"KYC for {self.citizen.name} - {self.status}"
+
+
+class Notification(models.Model):
+    class Type(models.TextChoices):
+        INFO = 'info', 'Info'
+        SUCCESS = 'success', 'Success'
+        WARNING = 'warning', 'Warning'
+        ALERT = 'alert', 'Alert'
+
+    citizen = models.ForeignKey(Citizen, on_delete=models.CASCADE, related_name='notifications')
+    title = models.CharField(max_length=255)
+    body = models.TextField(blank=True)
+    notif_type = models.CharField(max_length=20, choices=Type.choices, default=Type.INFO)
+    is_read = models.BooleanField(default=False)
+    created_at = models.DateTimeField(auto_now_add=True)
+    url = models.CharField(max_length=255, blank=True, null=True)
+
+    class Meta:
+        ordering = ['-created_at']
+
+    def __str__(self):
+        return f"[{self.notif_type}] {self.title} -> {self.citizen}"

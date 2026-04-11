@@ -8,4 +8,5 @@ urlpatterns = [
     path('kyc-upload/', views.kyc_upload, name='kyc_upload'),
     path('profile/', views.profile, name='profile'),
     path('logout/', views.logout, name='logout'),
+    path('notifications/', views.notifications, name='notifications'),
 ]
