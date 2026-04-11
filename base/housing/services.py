@@ -30,10 +30,18 @@ class HousingService:
         paginator = Paginator(applications, 5) # 5 per page to show pagination effect
         page_obj = paginator.get_page(page_number)
         
+        # Statistics
+        total_count = HousingApplication.objects.filter(user_id=user_id).count()
+        in_review_count = HousingApplication.objects.filter(user_id=user_id, status='Under Review').count()
+        approved_count = HousingApplication.objects.filter(user_id=user_id, status='Approved').count()
+        
         return {
             'page_obj': page_obj,
             'current_status': status_filter,
             'current_formula': formula_filter,
             'formulas': HousingApplication.housing_formula_choices,
             'statuses': HousingApplication.status_choices,
+            'total_count': total_count,
+            'in_review_count': in_review_count,
+            'approved_count': approved_count,
         }
